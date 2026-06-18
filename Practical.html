@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+    <title>Largest Number Finder</title>
+</head>
+<body>
+
+    <div class="LargestNumberFinder">
+        <h1>Largest Number Finder</h1>
+        <p class="subtitle">Enter 5 numbers and find the largest value.</p>
+
+        <div class="input-group">
+            <input type="number" class="number-input" placeholder="Enter a number">
+            <input type="number" class="number-input" placeholder="Enter a number">
+            <input type="number" class="number-input" placeholder="Enter a number">
+            <input type="number" class="number-input" placeholder="Enter a number">
+            <input type="number" class="number-input" placeholder="Enter a number">
+        </div>
+
+        <button id="submitButton">Submit</button>
+        <p id="resultText"></p>
+    </div>
+
+    <script>
+        const inputElements = document.querySelectorAll('.number-input');
+        const submitButton = document.getElementById('submitButton');
+        const resultText = document.getElementById('resultText');
+
+        submitButton.addEventListener('click', () => {
+            const values = Array.from(inputElements).map(input => {
+                const value = parseFloat(input.value);
+                return Number.isFinite(value) ? value : null;
+            });
+
+            if (values.some(value => value === null)) {
+                resultText.textContent = 'Please enter all 5 numbers.';
+                return;
+            }
+
+            const largest = Math.max(...values);
+            resultText.textContent = `The largest number is ${largest}.`;
+        });
+    </script>
+
+</body>
+</html>
